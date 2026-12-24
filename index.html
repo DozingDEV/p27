@@ -201,12 +201,18 @@ checks('mealTasks',items,'meals-'+todayKey());
 
 
 const defaultAlarms=[
- {id:'water-am',time:'10:30',label:'Davi, horário de beber água!',enabled:true},
- {id:'lunch',time:'12:30',label:'Davi, hora do almoço!',enabled:true},
- {id:'snack',time:'15:30',label:'Davi, hora de fazer teu lanche!',enabled:true},
- {id:'dinner',time:'19:30',label:'Davi, horário do jantar!',enabled:true}
+ {id:'water-am',time:'08:00',label:'Davi, bom dia! Bebe um copo de água e começa teu dia com calma.',enabled:true},
+ {id:'water-10',time:'10:00',label:'Davi, pausa da manhã: bebe água e dá uma respirada.',enabled:true},
+ {id:'lunch',time:'12:30',label:'Davi, hora do almoço! Faz tua refeição com calma.',enabled:true},
+ {id:'snack',time:'15:30',label:'Davi, hora do lanche da tarde e de beber água!',enabled:true},
+ {id:'dinner',time:'19:30',label:'Davi, horário do jantar! Não pula tua refeição.',enabled:true},
+ {id:'wind-down',time:'21:00',label:'Davi, organiza o dia de amanhã e começa a desacelerar.',enabled:true}
 ];
 if(!Array.isArray(db.alarms))db.alarms=defaultAlarms;
+else{
+ const alarmMap=new Map(db.alarms.map(a=>[a.id,a]));
+ defaultAlarms.forEach(a=>{const existing=alarmMap.get(a.id);if(existing){existing.time=a.time;existing.label=a.label;existing.enabled=true;}else db.alarms.push(a);});
+}
 let alarmAudio=null,alarmInterval=null,activeAlarm=null,lastAlarmMinute='';
 function enableAlarmSound(){
  try{const C=window.AudioContext||window.webkitAudioContext;if(!C)throw new Error('Audio indisponível');alarmAudio=alarmAudio||new C();if(alarmAudio.state==='suspended')alarmAudio.resume();$('soundStatus').textContent='Som ativado neste aparelho';beepAlarm(0.12);if('Notification'in window&&Notification.permission==='default')Notification.requestPermission().catch(()=>{});}
