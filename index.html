@@ -45,11 +45,23 @@ footer{color:#777e8d;font-size:11px;margin-top:24px}
 
 <section class="page" id="routine"><div class="card"><h2>Rotina-base de férias</h2><p class="muted">Horários flexíveis. Em dias de viagem, compromisso ou cansaço, adapta sem transformar isso em culpa.</p><div id="routineTasks"></div></div></section>
 
-<section class="page" id="training"><div class="grid"><div class="card span-12"><h2>Treino semanal</h2><p class="muted">Divisão planejada. Exercícios e cargas serão individualizados antes de fechar a ficha, respeitando histórico de coluna e joelhos.</p><table><tr><th>Dia</th><th>Foco</th><th>Status</th></tr><tr><td>Segunda</td><td>Peito, ombros, tríceps</td><td>Planejado</td></tr><tr><td>Terça</td><td>Costas, bíceps</td><td>Planejado</td></tr><tr><td>Quarta</td><td>Recuperação</td><td>Descanso</td></tr><tr><td>Quinta</td><td>Pernas, abdômen</td><td>Planejado</td></tr><tr><td>Sexta</td><td>Superiores complementar</td><td>Planejado</td></tr></table></div>
-<div class="card span-6"><h2>Registrar sessão</h2><label class="muted">Treino</label><select id="workoutDay"><option>Segunda — Peito/ombros/tríceps</option><option>Terça — Costas/bíceps</option><option>Quinta — Pernas/abdômen</option><option>Sexta — Superiores</option></select><label class="muted">Exercício</label><input id="exercise" type="text" placeholder="Nome do exercício"><div class="row"><div style="flex:1"><label class="muted">Carga (kg)</label><input id="weight" type="number" placeholder="0"></div><div style="flex:1"><label class="muted">Séries × reps</label><input id="sets" type="text" placeholder="3 × 10"></div></div><button class="btn" style="margin-top:10px" onclick="addWorkout()">Salvar exercício</button></div>
-<div class="card span-6"><h2>Histórico de treino</h2><div id="workoutHistory" class="muted">Nenhuma sessão registrada ainda.</div></div></div></section>
+<section class="page" id="training"><div class="grid">
+<div class="card span-12"><h2>Ficha semanal — 4 dias</h2><p class="muted">A ficha é uma base inicial, não uma liberação médica. Como há histórico de cirurgia por cifose e instabilidade/luxação patelar, confirma com médico ou fisioterapeuta se estes movimentos e amplitudes estão liberados. Não treina com dor, sensação de falseio ou instabilidade. Evita prender a respiração e não força amplitude.</p><div class="tag">Progressão conservadora</div><p class="muted">Começa com 2 séries na primeira semana se estiver retomando. Depois, se estiver recuperando bem, usa 3 séries. Mantém 2–3 repetições “na reserva”. Quando alcançar o topo da faixa em todas as séries com técnica estável por duas sessões, aumenta a menor carga disponível (em geral 2–5%) e volta ao início da faixa. Nunca aumenta carga e volume ao mesmo tempo.</p></div>
+<div class="card span-12"><h2>Segunda — Peito, ombros e tríceps</h2><div id="planMon"></div></div>
+<div class="card span-12"><h2>Terça — Costas e bíceps</h2><div id="planTue"></div></div>
+<div class="card span-12"><h2>Quinta — Pernas e abdômen</h2><div id="planThu"></div><p class="muted">Leg press apenas se estiver liberado, com amplitude confortável e sem dor/instabilidade. Não desce além do controle do joelho. Se houver sintomas, interrompe e substitui com orientação profissional.</p></div>
+<div class="card span-12"><h2>Sexta — Superiores complementar</h2><div id="planFri"></div></div>
+<div class="card span-6"><h2>Registrar cargas</h2><label class="muted">Treino</label><select id="workoutDay"><option>Segunda — Peito/ombros/tríceps</option><option>Terça — Costas/bíceps</option><option>Quinta — Pernas/abdômen</option><option>Sexta — Superiores</option></select><label class="muted">Exercício</label><input id="exercise" type="text" placeholder="Nome do exercício"><div class="row"><div style="flex:1"><label class="muted">Carga (kg)</label><input id="weight" type="number" placeholder="0"></div><div style="flex:1"><label class="muted">Séries × reps</label><input id="sets" type="text" placeholder="3 × 10"></div></div><button class="btn" style="margin-top:10px" onclick="addWorkout()">Salvar exercício</button></div>
+<div class="card span-6"><h2>Histórico de treino</h2><div id="workoutHistory" class="muted">Nenhuma sessão registrada ainda.</div></div>
+</div></section>
 
-<section class="page" id="food"><div class="grid"><div class="card span-12"><h2>Registro alimentar diário</h2><p class="muted">Base construída com alimentos que tu aceita: ovos, leite, pão, queijo, frango, carne, macarrão, batata, polenta, frutas, aveia e feijão mexido com carne. Sem forçar legumes que tu não gosta.</p><div id="mealTasks"></div></div><div class="card span-6"><h2>Água</h2><p class="muted">Registra copos de aproximadamente 250 ml. Ajustamos a meta conforme treino, calor e orientação profissional.</p><div class="row"><strong id="waterCount">0 copos</strong><button class="btn small" onclick="waterAdd()">+ 1 copo</button></div><div class="progress"><i id="waterBar"></i></div><button class="btn secondary small" onclick="waterReset()">Zerar contador</button></div><div class="card span-6"><h2>Coca-Cola — redução gradual</h2><p class="muted">Registra o consumo sem julgamento. O primeiro passo é conhecer a média real e reduzir aos poucos.</p><div class="row"><input id="colaAmount" type="number" placeholder="Quantidade em ml"><button class="btn" onclick="saveCola()">Registrar ml</button></div><p id="colaTotal" class="muted">Hoje: sem registro.</p></div></div></section>
+<section class="page" id="food"><div class="grid">
+<div class="card span-12"><h2>Cardápio semanal — refeições por horário</h2><p class="muted">Plano prático para ganhar massa gradualmente, sem arroz, tomate, peixe, salada ou legumes que tu não curte. As porções são pontos de partida: ajusta pela fome, evolução do peso, treino e orientação de nutricionista. Não precisa comer perfeito nem compensar refeição perdida.</p><p class="muted"><b>Rotina sugerida:</b> 07:30 café · 10:30 lanche · 12:30 almoço · 15:30 lanche · 19:30 jantar. Em dia de treino, usa o lanche da tarde 60–120 min antes ou depois conforme o horário.</p><div id="weeklyMealPlan"></div></div>
+<div class="card span-6"><h2>Checklist alimentar de hoje</h2><p class="muted">Marca conforme fizer as refeições. A lista muda conforme o dia da semana.</p><div id="mealTasks"></div></div>
+<div class="card span-6"><h2>Água</h2><p class="muted">Registra copos de aproximadamente 250 ml. Usa sede, calor, suor e orientação profissional para ajustar; não precisa forçar água em excesso.</p><div class="row"><strong id="waterCount">0 copos</strong><button class="btn small" onclick="waterAdd()">+ 1 copo</button></div><div class="progress"><i id="waterBar"></i></div><button class="btn secondary small" onclick="waterReset()">Zerar contador</button></div>
+<div class="card span-6"><h2>Coca-Cola — redução gradual</h2><p class="muted">Registra o consumo sem julgamento. Primeiro observa a média; depois reduz aos poucos e alterna com água.</p><div class="row"><input id="colaAmount" type="number" placeholder="Quantidade em ml"><button class="btn" onclick="saveCola()">Registrar ml</button></div><p id="colaTotal" class="muted">Hoje: sem registro.</p></div>
+<div class="card span-6"><h2>Trocas simples</h2><ul class="muted"><li>Pão + ovos pode alternar com aveia, leite e banana.</li><li>Frango pode alternar com carne bovina ou ovos.</li><li>Macarrão, purê e polenta podem variar como fonte de energia.</li><li>Queijo, leite e iogurte ajudam a complementar proteína.</li><li>Fruta + aveia é um lanche rápido.</li></ul></div>
+</div></section>
 
 <section class="page" id="study"><div class="grid"><div class="card span-6"><h2>Universidade</h2><p class="muted">Engenharia da Computação — UERGS</p><div id="studyTasks"></div></div><div class="card span-6"><h2>Competências</h2><div class="task"><input type="checkbox"><span>Programação e algoritmos</span></div><div class="task"><input type="checkbox"><span>Inglês</span></div><div class="task"><input type="checkbox"><span>Italiano / espanhol</span></div><div class="task"><input type="checkbox"><span>Eletrônica e microcontroladores</span></div><div class="task"><input type="checkbox"><span>Leitura técnica</span></div></div><div class="card span-12"><h2>Projetos em andamento</h2><div class="task"><span>▸</span><span><b>PHYTOsense</b> — sensores e monitoramento de estresse hídrico em plantas.</span></div><div class="task"><span>▸</span><span><b>Projetos ESP32 / Arduino</b> — eletrônica, prototipagem e PCB.</span></div><div class="task"><span>▸</span><span><b>ATLAS / IA</b> — aprendizado de inteligência artificial e modelos.</span></div><textarea id="studyNotes" placeholder="Próxima tarefa, ideia de projeto ou assunto para estudar..."></textarea><button class="btn" style="margin-top:8px" onclick="saveText('studyNotes','studySaved')">Salvar nota</button><small id="studySaved" class="muted"></small></div></div></section>
 
@@ -95,5 +107,37 @@ function exportData(){let blob=new Blob([JSON.stringify(db,null,2)],{type:'appli
 function showPage(p){document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===p));document.querySelectorAll('[data-page]').forEach(x=>x.classList.toggle('active',x.dataset.page===p));window.scrollTo(0,0)}
 document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
 if(new Date().toISOString().slice(0,10)==='2026-12-25')$('dayMessage').textContent='Dia de viagem para Santa Catarina: hidratação, refeições e presença. Treino não é prioridade hoje.';
-render();
+
+const weeklyPlans = {
+planMon:[['Supino máquina','3 × 8–12'],['Supino inclinado com halteres','2–3 × 8–12'],['Crucifixo na máquina','2 × 10–15'],['Elevação lateral sentada','3 × 12–15'],['Tríceps na corda','3 × 10–15']],
+planTue:[['Puxada frontal pegada neutra','3 × 8–12'],['Remada com peito apoiado','3 × 8–12'],['Remada baixa no cabo','2 × 10–12'],['Rosca direta','3 × 8–12'],['Rosca martelo sentada','2 × 10–12']],
+planThu:[['Cadeira flexora','3 × 10–15'],['Leg press — amplitude confortável, se liberado','2 × 10–12'],['Cadeira extensora — somente se liberada e sem sintomas','2 × 12–15'],['Elevação de panturrilha sentada','3 × 12–15'],['Pallof press no cabo','2 × 10–12 por lado']],
+planFri:[['Supino inclinado máquina','3 × 8–12'],['Remada máquina com apoio no peito','3 × 8–12'],['Elevação lateral no cabo ou máquina','3 × 12–15'],['Rosca Scott máquina','2 × 10–12'],['Tríceps na máquina ou corda','2 × 10–15']]
+};
+function renderTrainingPlan(){
+Object.entries(weeklyPlans).forEach(([id,items])=>{
+const el=$(id); if(!el)return; const dayKey=todayKey()+'-'+id; const state=db[dayKey]||{};
+el.innerHTML=items.map((it,i)=>'<label class="task '+(state[i]?'done':'')+'"><input type="checkbox" '+(state[i]?'checked':'')+' onchange="togglePlan(\''+dayKey+'\','+i+',this.checked)"><span><b>'+it[0]+'</b><br><small class="muted">'+it[1]+' séries × repetições</small></span></label>').join('');
+});
+}
+function togglePlan(k,i,v){db[k]=db[k]||{};db[k][i]=v;save();renderTrainingPlan()}
+const weeklyMeals = [
+['Segunda','3 ovos mexidos + 2 fatias de pão + 1 copo de leite','Banana + aveia + iogurte','Frango grelhado + macarrão + fruta','Pão com queijo + leite','Carne moída + purê de batata'],
+['Terça','Omelete de 3 ovos com queijo + pão + fruta','Iogurte + banana + aveia','Carne bovina + polenta + fruta','Sanduíche de frango desfiado e queijo','Macarrão com frango desfiado e queijo'],
+['Quarta','3 ovos + pão + leite','Vitamina de banana, leite e aveia','Frango + purê de batata + fruta','Pão com queijo + iogurte','Polenta + carne moída'],
+['Quinta','3 ovos mexidos + pão + fruta','Banana + iogurte + aveia','Macarrão com carne moída (sem molho de tomate) + fruta','Pão com queijo + leite','Frango + batata assada ou purê'],
+['Sexta','Omelete de 3 ovos + pão + leite','Vitamina de banana com aveia','Frango + polenta + fruta','Iogurte + pão com queijo','Macarrão com carne em tiras'],
+['Sábado','3 ovos + pão + fruta','Leite ou iogurte + banana','Carne bovina + batata + fruta','Sanduíche de queijo e ovo','Frango desfiado + polenta'],
+['Domingo','Ovos mexidos + pão + leite','Fruta + iogurte + aveia','Almoço livre equilibrado: carne/frango + massa, batata ou polenta','Vitamina de leite, banana e aveia','Omelete com queijo + pão ou purê']
+];
+function mealIndex(){return (new Date().getDay()+6)%7}
+function renderFoodPlan(){
+const el=$('weeklyMealPlan'); if(!el)return;
+el.innerHTML=weeklyMeals.map((m,i)=>'<div class="day"><b>'+m[0]+'</b><div>'+['07:30 · Café','10:30 · Lanche','12:30 · Almoço','15:30 · Lanche','19:30 · Jantar'].map((label,j)=>'<div class="task"><span><small class="muted">'+label+'</small><br>'+m[j+1]+'</span></div>').join('')+'</div></div>').join('');
+const today=weeklyMeals[mealIndex()];
+const items=['07:30 · '+today[1],'10:30 · '+today[2],'12:30 · '+today[3],'15:30 · '+today[4],'19:30 · '+today[5]];
+checks('mealTasks',items,'meals-'+todayKey());
+}
+
+render();renderTrainingPlan();renderFoodPlan();
 </script></body></html>
