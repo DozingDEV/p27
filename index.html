@@ -94,6 +94,7 @@ $('workoutHistory').innerHTML=(db.workouts||[]).slice().reverse().map(x=>`<div c
 $('weightHistory').innerHTML=(db.weights||[]).slice(-8).reverse().map(x=>`<div class="task"><span>${x.date}: <b>${x.weight} kg</b></span></div>`).join('')||'Sem registros.';
 $('quickList').innerHTML=(db.quick||[]).map((x,i)=>`<div class="task"><span>${x}</span><button class="btn small secondary" onclick="db.quick.splice(${i},1);save();render()">×</button></div>`).join('');
 $('journalHistory').innerHTML=(db.journals||[]).slice(-3).reverse().map(x=>`<div class="task"><span><b>${x.date}</b><br>${x.day}<br><small class="muted">Vitória: ${x.win||'—'} · Amanhã: ${x.next||'—'}</small></span></div>`).join('');
+renderTrainingPlan();renderFoodPlan();
 }
 function addQuick(){let v=$('quickInput').value.trim();if(!v)return;db.quick=db.quick||[];db.quick.push(v);$('quickInput').value='';save();render()}
 function waterAdd(){let d=todayKey();db.water=db.water||{};db.water[d]=(db.water[d]||0)+1;save();render()}
