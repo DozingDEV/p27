@@ -29,14 +29,21 @@ footer{color:#777e8d;font-size:11px;margin-top:24px}
 </style></head>
 <body><div class="app">
 <aside class="side"><div class="brand">PROJETO <span>DAVI 27</span></div><div class="sub">CENTRO DE COMANDO PESSOAL</div><div class="navlabel">Workspace</div><nav class="nav" id="sidenav">
-<button class="active" data-page="home">◈ Visão geral</button><button data-page="routine">☷ Minha rotina</button><button data-page="training">↗ Treinos</button><button data-page="food">◉ Alimentação</button><button data-page="study">⌘ Estudos & projetos</button><button data-page="challenges">✦ 20 desafios</button><button data-page="goals">◎ Metas & evolução</button><button data-page="journal">✎ Diário & revisão</button></nav>
+<button class="active" data-page="home">◈ Visão geral</button><button data-page="routine">☷ Minha rotina</button><button data-page="training">↗ Treinos</button><button data-page="food">◉ Alimentação</button><button data-page="alarms">🔔 Lembretes</button><button data-page="study">⌘ Estudos & projetos</button><button data-page="challenges">✦ 20 desafios</button><button data-page="goals">◎ Metas & evolução</button><button data-page="journal">✎ Diário & revisão</button></nav>
 <div class="navlabel">Princípio</div><p class="muted" style="font-size:12px;padding:0 10px">Consistência acima de perfeição. Um dia ruim não cancela o projeto.</p></aside>
 <main class="main">
 <div class="top"><div><div class="eyebrow">Seu ano começa agora</div><h1>Projeto Davi 27</h1><div class="date" id="today"></div></div><button class="btn secondary" onclick="exportData()">↓ Exportar dados</button></div>
 
 <section class="page active" id="home"><div class="grid">
 <div class="card hero span-12"><span class="pill">FASE 00 · DEZ 2026</span><h2>Constrói uma vida da qual tu goste de fazer parte.</h2><p>Corpo forte. Cabeça ativa. Projetos com propósito. Experiências reais. O plano é teu; o painel acompanha teu progresso.</p><div class="row" style="justify-content:flex-start;flex-wrap:wrap"><span class="pill">4 treinos/semana</span><span class="pill">Rotina sustentável</span><span class="pill">20 experiências</span></div></div>
-<div class="card span-12"><div class="row"><h2>Hoje — missão do dia</h2><span class="tag" id="todayStatus">EM ANDAMENTO</span></div><p class="muted" id="dayMessage">Dia de viagem: manter o básico, sem cobrança de treino.</p><div id="dailyTasks"></div><div class="progress"><i id="dailyProgress"></i></div><small class="muted" id="dailyCount"></small></div>
+
+<section class="page" id="alarms"><div class="grid">
+<div class="card span-12 hero"><span class="pill">CENTRAL DE LEMBRETES</span><h2>Teu dia no horário certo.</h2><p>Cadastre alarmes com horário e mensagem. Com o painel aberto, ele toca e fala o lembrete em voz alta. Mantém esta página aberta e o aparelho ativo para o melhor funcionamento.</p><div class="row" style="justify-content:flex-start;flex-wrap:wrap"><button class="btn" onclick="enableAlarmSound()">🔊 Ativar som neste aparelho</button><span class="muted" id="soundStatus">Som ainda não ativado</span></div></div>
+<div class="card span-7"><h2>Meus alarmes</h2><p class="muted">Ativa ou desativa cada lembrete. Os horários se repetem diariamente.</p><div id="alarmList"></div></div>
+<div class="card span-5"><h2>Novo alarme</h2><label class="muted">Horário</label><input id="newAlarmTime" type="time" value="10:30"><label class="muted">Mensagem falada</label><input id="newAlarmLabel" type="text" placeholder="Ex.: Horário de beber água"><button class="btn" style="margin-top:10px" onclick="addAlarm()">+ Criar alarme</button><p class="muted" style="font-size:12px">Exemplo: “Davi, horário de beber água!”.</p></div>
+<div class="card span-12"><h2>Importante sobre o iPhone</h2><p class="muted">O alarme sonoro e a fala funcionam enquanto o painel está aberto e o navegador permite que ele execute. Se fechar o Safari, bloquear o iPhone ou o sistema suspender a página, o site não consegue garantir que o alarme toque. Para tocar com o site fechado, será necessário configurar notificações agendadas por outro mecanismo; o GitHub Pages sozinho não mantém alarmes em segundo plano.</p></div>
+</div></section>
+\n<div class="card span-12"><div class="row"><h2>Hoje — missão do dia</h2><span class="tag" id="todayStatus">EM ANDAMENTO</span></div><p class="muted" id="dayMessage">Dia de viagem: manter o básico, sem cobrança de treino.</p><div id="dailyTasks"></div><div class="progress"><i id="dailyProgress"></i></div><small class="muted" id="dailyCount"></small></div>
 <div class="card span-8"><h2>Painel de progresso</h2><div class="statrow"><div class="stat"><strong id="habitStat">0%</strong><small>Hábitos de hoje</small></div><div class="stat"><strong>4x</strong><small>Treinos planejados/semana</small></div><div class="stat"><strong>20</strong><small>Desafios no ano</small></div><div class="stat"><strong>72 kg</strong><small>Referência inicial de meta*</small></div></div><p class="muted" style="font-size:11px">*Meta provisória; vamos ajustar após padronizar pesagens e acompanhar a evolução.</p></div>
 <div class="card span-4"><h2>Foco desta fase</h2><div class="task"><span>01</span><span>Organizar alimentação diária</span></div><div class="task"><span>02</span><span>Retomar consistência na academia</span></div><div class="task"><span>03</span><span>Diminuir Coca-Cola gradualmente</span></div><div class="task"><span>04</span><span>Construir rotina de estudo e criação</span></div></div>
 <div class="card span-6"><h2>Próximos compromissos</h2><div class="day"><b>SEG</b><span>Peito, ombros e tríceps</span></div><div class="day"><b>TER</b><span>Costas e bíceps</span></div><div class="day"><b>QUA</b><span>Recuperação</span></div><div class="day"><b>QUI</b><span>Pernas e abdômen</span></div><div class="day"><b>SEX</b><span>Superiores — ênfase complementar</span></div></div>
@@ -82,7 +89,7 @@ footer{color:#777e8d;font-size:11px;margin-top:24px}
 <section class="page" id="journal"><div class="grid"><div class="card span-12"><h2>Diário pessoal</h2><p class="muted">Não precisa escrever muito. Registra o que aconteceu e o que quer levar para amanhã.</p><label class="muted">Como foi meu dia?</label><textarea id="journalDay" placeholder="Hoje eu..."></textarea><label class="muted">Uma vitória de hoje</label><input id="journalWin" type="text" placeholder="Mesmo que pequena..."><label class="muted">Prioridade de amanhã</label><input id="journalNext" type="text" placeholder="Amanhã quero..."><button class="btn" style="margin-top:10px" onclick="saveJournal()">Salvar registro</button><div id="journalHistory" class="muted" style="margin-top:14px"></div></div></div></section>
 <footer>PROJETO DAVI 27 · Dados salvos localmente neste navegador. Exporta um backup regularmente. O painel não envia notificações por si só.</footer>
 </main></div>
-<div class="mobilebar" id="mobileNav"><button class="active" data-page="home">⌂<br>Hoje</button><button data-page="routine">☷<br>Rotina</button><button data-page="training">↗<br>Treino</button><button data-page="food">◉<br>Comida</button><button data-page="challenges">✦<br>Desafios</button><button data-page="goals">◎<br>Metas</button></div>
+<div class="mobilebar" id="mobileNav"><button class="active" data-page="home">⌂<br>Hoje</button><button data-page="routine">☷<br>Rotina</button><button data-page="training">↗<br>Treino</button><button data-page="food">◉<br>Comida</button><button data-page="alarms">🔔<br>Alarmes</button><button data-page="challenges">✦<br>Desafios</button><button data-page="goals">◎<br>Metas</button></div>
 <script>
 const $=id=>document.getElementById(id), KEY='davi27-v1';
 let db=JSON.parse(localStorage.getItem(KEY)||'{}');
@@ -180,5 +187,44 @@ const items=['07:30 · '+today[1],'10:30 · '+today[2],'12:30 · '+today[3],'15:
 checks('mealTasks',items,'meals-'+todayKey());
 }
 
-render();renderTrainingPlan();renderFoodPlan();
+
+const defaultAlarms=[
+ {id:'water-am',time:'10:30',label:'Davi, horário de beber água!',enabled:true},
+ {id:'lunch',time:'12:30',label:'Davi, hora do almoço!',enabled:true},
+ {id:'snack',time:'15:30',label:'Davi, hora de fazer teu lanche!',enabled:true},
+ {id:'dinner',time:'19:30',label:'Davi, horário do jantar!',enabled:true}
+];
+if(!Array.isArray(db.alarms))db.alarms=defaultAlarms;
+let alarmAudio=null,alarmInterval=null,activeAlarm=null,lastAlarmMinute='';
+function enableAlarmSound(){
+ try{const C=window.AudioContext||window.webkitAudioContext;if(!C)throw new Error('Audio indisponível');alarmAudio=alarmAudio||new C();if(alarmAudio.state==='suspended')alarmAudio.resume();$('soundStatus').textContent='Som ativado neste aparelho';beepAlarm(0.12);if('Notification'in window&&Notification.permission==='default')Notification.requestPermission().catch(()=>{});}
+ catch(e){$('soundStatus').textContent='Não foi possível ativar o som neste navegador';}
+}
+function beepAlarm(duration=0.35){
+ if(!alarmAudio)return;const osc=alarmAudio.createOscillator(),gain=alarmAudio.createGain();osc.type='sine';osc.frequency.value=880;gain.gain.setValueAtTime(0.001,alarmAudio.currentTime);gain.gain.exponentialRampToValueAtTime(0.22,alarmAudio.currentTime+0.03);gain.gain.setTargetAtTime(0.001,alarmAudio.currentTime+duration-0.08,0.025);osc.connect(gain);gain.connect(alarmAudio.destination);osc.start();osc.stop(alarmAudio.currentTime+duration);
+}
+function speakAlarm(message){if(!('speechSynthesis'in window))return;window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(message);u.lang='pt-BR';u.rate=0.92;u.pitch=1.03;window.speechSynthesis.speak(u);}
+function startRinging(alarm){
+ activeAlarm=alarm;$('ringTitle').textContent=alarm.label;$('ringTime').textContent='Agora · '+alarm.time;$('alarmOverlay').style.display='flex';
+ if(alarmInterval)clearInterval(alarmInterval);beepAlarm();speakAlarm(alarm.label);
+ alarmInterval=setInterval(()=>{if(!activeAlarm)return;beepAlarm();if(!window.speechSynthesis?.speaking)speakAlarm(alarm.label);},4500);
+ if('Notification'in window&&Notification.permission==='granted'){try{new Notification('Projeto Davi 27',{body:alarm.label,tag:'davi27-'+alarm.id});}catch(e){}}
+}
+function stopRinging(){activeAlarm=null;if(alarmInterval)clearInterval(alarmInterval);alarmInterval=null;if(window.speechSynthesis)window.speechSynthesis.cancel();$('alarmOverlay').style.display='none';}
+function dismissAlarm(){stopRinging();}
+function snoozeAlarm(){if(!activeAlarm)return;const a={...activeAlarm,id:activeAlarm.id+'-snooze',time:new Date(Date.now()+5*60000).toTimeString().slice(0,5),label:activeAlarm.label+' (adiado)'};db.alarms.push(a);save();stopRinging();renderAlarms();}
+function addAlarm(){const time=$('newAlarmTime').value,label=$('newAlarmLabel').value.trim();if(!time||!label){alert('Preenche o horário e a mensagem do alarme.');return;}db.alarms.push({id:'alarm-'+Date.now(),time,label,enabled:true});$('newAlarmLabel').value='';save();renderAlarms();}
+function toggleAlarm(id,enabled){const a=db.alarms.find(x=>x.id===id);if(a){a.enabled=enabled;save();renderAlarms();}}
+function deleteAlarm(id){db.alarms=db.alarms.filter(x=>x.id!==id);save();renderAlarms();}
+function renderAlarms(){const el=$('alarmList');if(!el)return;el.innerHTML=db.alarms.slice().sort((a,b)=>a.time.localeCompare(b.time)).map(a=>'<div class="task" style="align-items:center"><div style="flex:1"><b style="font-size:19px">'+a.time+'</b><br><span class="muted">'+a.label+'</span></div><label style="display:flex;align-items:center;gap:6px"><input type="checkbox" '+(a.enabled?'checked':'')+' onchange="toggleAlarm(\''+a.id+'\',this.checked)"> <small>Ativo</small></label><button class="btn small secondary" onclick="deleteAlarm(\''+a.id+'\')">×</button></div>').join('')||'<p class="muted">Nenhum alarme cadastrado.</p>';}
+function checkAlarms(){
+ if(document.visibilityState!=='visible'||activeAlarm)return;
+ const now=new Date(),minute=String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0'),stamp=todayKey()+' '+minute;
+ if(lastAlarmMinute===stamp)return;
+ const alarm=db.alarms.find(a=>a.enabled&&a.time===minute);
+ if(alarm){lastAlarmMinute=stamp;startRinging(alarm);}
+}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checkAlarms();});
+setInterval(checkAlarms,1000);
+\nrenderAlarms();\nrender();renderTrainingPlan();renderFoodPlan();
 </script></body></html>
