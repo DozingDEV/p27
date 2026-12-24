@@ -25,17 +25,46 @@ table{width:100%;border-collapse:collapse;font-size:13px}td,th{text-align:left;p
 .challenge{display:flex;gap:10px;padding:12px;border:1px solid var(--line);border-radius:10px;margin:8px 0}.challenge input{accent-color:var(--accent)}
 .page{display:none}.page.active{display:block}.mobilebar{display:none}
 footer{color:#777e8d;font-size:11px;margin-top:24px}
+/* Interface gamer premium: contraste, profundidade e feedback */
+:root{--bg:#090b14;--panel:#111827;--panel2:#192338;--line:#293955;--muted:#9eacc4;--text:#edf4ff;--accent:#a78bfa;--accent2:#67e8f9;--red:#fb7185;--blue:#60a5fa}
+body{background:radial-gradient(ellipse at 12% -10%,#29204b 0,transparent 38%),radial-gradient(ellipse at 95% 10%,#102b42 0,transparent 32%),var(--bg);color:var(--text)}
+.side{background:rgba(12,16,29,.94);border-color:#26344d}
+.brand span{color:var(--accent2)}
+.card{background:linear-gradient(145deg,rgba(20,29,48,.97),rgba(15,21,36,.98));border:1px solid #2b3b59;border-radius:17px;box-shadow:0 10px 30px #0003;transition:border-color .2s,transform .2s}
+.card:hover{border-color:#53688f}
+.hero{background:linear-gradient(120deg,#282044,#142b43 70%,#111827);border-color:#6652a0;box-shadow:inset 0 1px #ffffff12,0 12px 34px #0004}
+.eyebrow{color:var(--accent2)}
+.pill,.tag{background:#292344;border-color:#574b83;color:#d6c5ff}
+.btn{background:linear-gradient(110deg,#a78bfa,#67e8f9);color:#09111e;border:1px solid #c4b5fd;box-shadow:0 4px 14px #8b5cf633;transition:transform .15s,filter .15s,box-shadow .15s}
+.btn:hover{filter:brightness(1.1);transform:translateY(-1px);box-shadow:0 7px 20px #8b5cf655}
+.btn:active{transform:scale(.97)}
+.btn.secondary{background:#202b43;color:#e7edff;border:1px solid #405575;box-shadow:none}
+.nav button.active,.nav button:hover{background:#202b43;color:#67e8f9}
+.task,.challenge,.day{border-color:#27364f}
+.task input,.challenge input{accent-color:#a78bfa}
+input[type=text],input[type=number],input[type=time],textarea,select{background:#0c1423;border:1px solid #354966;color:var(--text)}
+input:focus,textarea:focus,select:focus{outline:2px solid #67e8f9;outline-offset:1px;border-color:#67e8f9}
+.progress{background:#26334c}.progress i{background:linear-gradient(90deg,#a78bfa,#67e8f9)}
+.stat{background:linear-gradient(145deg,#202a43,#182238);border:1px solid #2b3d5c}
+.mobilebar{background:rgba(12,16,29,.97)!important;border-color:#30415f!important;backdrop-filter:blur(16px)}
+.mobilebar button.active{color:#67e8f9!important}
+button,.btn,.nav button,.mobilebar button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:2px solid #67e8f9;outline-offset:3px}
 @media(max-width:850px){
-/* Alvos de toque maiores para uso confortável no celular */
-button,.btn,.nav button,.mobilebar button{min-height:46px}
+button,.btn,.nav button,.mobilebar button{min-height:48px}
 .btn{padding:12px 16px;font-size:15px}
-.btn.small{min-height:42px;padding:9px 12px;font-size:13px}
+.btn.small{min-height:44px;padding:9px 12px;font-size:13px}
 .task{gap:13px;padding:13px 0}
-.task input,.challenge input{width:22px;height:22px;min-width:22px;margin-top:2px}
+.task input,.challenge input{width:23px;height:23px;min-width:23px;margin-top:2px}
 .challenge{padding:14px;gap:13px}
-.mobilebar button{min-height:64px;padding:10px 5px;font-size:11px}
-input[type=text],input[type=number],input[type=time],textarea,select{min-height:46px;padding:11px 12px}
-.app{display:block}.side{display:none}.main{padding:18px 14px 90px}.mobilebar{display:flex;position:fixed;bottom:0;left:0;right:0;background:#1b1626;border-top:1px solid var(--line);z-index:5;overflow:auto}.mobilebar button{flex:1;min-width:70px;background:none;border:0;color:#adb2bd;padding:10px 4px;font-size:10px}.mobilebar button.active{color:var(--accent)}.grid{gap:10px}.span-8,.span-7,.span-6,.span-5,.span-4{grid-column:span 12}.statrow{grid-template-columns:repeat(2,1fr)}h1{font-size:25px}.top{align-items:flex-start}}
+input[type=text],input[type=number],input[type=time],textarea,select{min-height:48px;padding:11px 12px}
+.app{display:block}.side{display:none}.main{padding:18px 14px 100px}
+.mobilebar{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:50;overflow-x:auto;overflow-y:hidden;justify-content:space-around;padding-bottom:env(safe-area-inset-bottom)}
+.mobilebar button{flex:1 1 0;min-width:0;padding:8px 2px;font-size:10px;line-height:1.35;white-space:nowrap}
+.grid{gap:10px}.span-8,.span-7,.span-6,.span-5,.span-4{grid-column:span 12}
+.statrow{grid-template-columns:repeat(2,1fr)}h1{font-size:25px}.top{align-items:flex-start}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 </style></head>
 <body><div class="app">
 <aside class="side"><div class="brand">PROJETO <span>DAVI 27</span></div><div class="sub">CENTRO DE COMANDO PESSOAL</div><div class="navlabel">Workspace</div><nav class="nav" id="sidenav">
@@ -47,18 +76,20 @@ input[type=text],input[type=number],input[type=time],textarea,select{min-height:
 <section class="page active" id="home"><div class="grid">
 <div class="card hero span-12"><span class="pill">FASE 00 · DEZ 2026</span><h2>Constrói uma vida da qual tu goste de fazer parte.</h2><p>Corpo forte. Cabeça ativa. Projetos com propósito. Experiências reais. O plano é teu; o painel acompanha teu progresso.</p><div class="row" style="justify-content:flex-start;flex-wrap:wrap"><span class="pill">4 treinos/semana</span><span class="pill">Rotina sustentável</span><span class="pill">20 experiências</span></div></div>
 
-<section class="page" id="alarms"><div class="grid">
-<div class="card span-12 hero"><span class="pill">CENTRAL DE LEMBRETES</span><h2>Teu dia no horário certo.</h2><p>Cadastre alarmes com horário e mensagem. Com o painel aberto, ele toca e fala o lembrete em voz alta. Mantém esta página aberta e o aparelho ativo para o melhor funcionamento.</p><div class="row" style="justify-content:flex-start;flex-wrap:wrap"><button class="btn" onclick="enableAlarmSound()">🔊 Ativar som neste aparelho</button><span class="muted" id="soundStatus">Som ainda não ativado</span></div></div>
-<div class="card span-7"><h2>Meus alarmes</h2><p class="muted">Ativa ou desativa cada lembrete. Os horários se repetem diariamente.</p><div id="alarmList"></div></div>
-<div class="card span-5"><h2>Novo alarme</h2><label class="muted">Horário</label><input id="newAlarmTime" type="time" value="10:30"><label class="muted">Mensagem falada</label><input id="newAlarmLabel" type="text" placeholder="Ex.: Horário de beber água"><button class="btn" style="margin-top:10px" onclick="addAlarm()">+ Criar alarme</button><p class="muted" style="font-size:12px">Exemplo: “Davi, horário de beber água!”.</p></div>
-<div class="card span-12"><h2>Importante sobre o iPhone</h2><p class="muted">O alarme sonoro e a fala funcionam enquanto o painel está aberto e o navegador permite que ele execute. Se fechar o Safari, bloquear o iPhone ou o sistema suspender a página, o site não consegue garantir que o alarme toque. Para tocar com o site fechado, será necessário configurar notificações agendadas por outro mecanismo; o GitHub Pages sozinho não mantém alarmes em segundo plano.</p></div>
-</div></section>
+
 
 <div class="card span-12"><div class="row"><h2>Hoje — missão do dia</h2><span class="tag" id="todayStatus">EM ANDAMENTO</span></div><p class="muted" id="dayMessage">Dia de viagem: manter o básico, sem cobrança de treino.</p><div id="dailyTasks"></div><div class="progress"><i id="dailyProgress"></i></div><small class="muted" id="dailyCount"></small></div>
 <div class="card span-8"><h2>Painel de progresso</h2><div class="statrow"><div class="stat"><strong id="habitStat">0%</strong><small>Hábitos de hoje</small></div><div class="stat"><strong>4x</strong><small>Treinos planejados/semana</small></div><div class="stat"><strong>20</strong><small>Desafios no ano</small></div><div class="stat"><strong>72 kg</strong><small>Referência inicial de meta*</small></div></div><p class="muted" style="font-size:11px">*Meta provisória; vamos ajustar após padronizar pesagens e acompanhar a evolução.</p></div>
 <div class="card span-4"><h2>Foco desta fase</h2><div class="task"><span>01</span><span>Organizar alimentação diária</span></div><div class="task"><span>02</span><span>Retomar consistência na academia</span></div><div class="task"><span>03</span><span>Diminuir Coca-Cola gradualmente</span></div><div class="task"><span>04</span><span>Construir rotina de estudo e criação</span></div></div>
 <div class="card span-6"><h2>Próximos compromissos</h2><div class="day"><b>SEG</b><span>Peito, ombros e tríceps</span></div><div class="day"><b>TER</b><span>Costas e bíceps</span></div><div class="day"><b>QUA</b><span>Recuperação</span></div><div class="day"><b>QUI</b><span>Pernas e abdômen</span></div><div class="day"><b>SEX</b><span>Superiores — ênfase complementar</span></div></div>
 <div class="card span-12"><h2>Como usar no iPhone</h2><p class="muted">Se o arquivo baixado não abrir direto no Safari, não é erro teu. No iPhone, arquivos HTML podem abrir como documento em vez de virar um site. O jeito mais confiável é hospedar este painel numa página privada ou abrir pelo app Arquivos com um navegador compatível. Por enquanto, tu também pode voltar a este arquivo em Arquivos → Downloads e tocar nele para consultar o painel.</p><p class="muted">Dica: usa “Exportar dados” para guardar um backup das tuas marcações antes de trocar de aparelho ou limpar os dados do navegador.</p></div><div class="card span-6"><h2>Captura rápida</h2><p class="muted">Anota uma ideia, tarefa ou coisa que não quer esquecer.</p><input id="quickInput" type="text" placeholder="Ex.: pesquisar curso de eletrônica"><button class="btn" style="margin-top:9px" onclick="addQuick()">Adicionar à caixa de entrada</button><div id="quickList"></div></div>
+</div></section>
+
+<section class="page" id="alarms"><div class="grid">
+<div class="card span-12 hero"><span class="pill">CENTRAL DE LEMBRETES</span><h2>Teu dia no horário certo.</h2><p>Cadastre alarmes com horário e mensagem. Com o painel aberto, ele toca e fala o lembrete em voz alta. Mantém esta página aberta e o aparelho ativo para o melhor funcionamento.</p><div class="row" style="justify-content:flex-start;flex-wrap:wrap"><button class="btn" onclick="enableAlarmSound()">🔊 Ativar som neste aparelho</button><span class="muted" id="soundStatus">Som ainda não ativado</span></div></div>
+<div class="card span-7"><h2>Meus alarmes</h2><p class="muted">Ativa ou desativa cada lembrete. Os horários se repetem diariamente.</p><div id="alarmList"></div></div>
+<div class="card span-5"><h2>Novo alarme</h2><label class="muted">Horário</label><input id="newAlarmTime" type="time" value="10:30"><label class="muted">Mensagem falada</label><input id="newAlarmLabel" type="text" placeholder="Ex.: Horário de beber água"><button class="btn" style="margin-top:10px" onclick="addAlarm()">+ Criar alarme</button><p class="muted" style="font-size:12px">Exemplo: “Davi, horário de beber água!”.</p></div>
+<div class="card span-12"><h2>Importante sobre o iPhone</h2><p class="muted">O alarme sonoro e a fala funcionam enquanto o painel está aberto e o navegador permite que ele execute. Se fechar o Safari, bloquear o iPhone ou o sistema suspender a página, o site não consegue garantir que o alarme toque. Para tocar com o site fechado, será necessário configurar notificações agendadas por outro mecanismo; o GitHub Pages sozinho não mantém alarmes em segundo plano.</p></div>
 </div></section>
 
 <section class="page" id="routine"><div class="card"><h2>Rotina-base de férias</h2><p class="muted">Horários flexíveis. Em dias de viagem, compromisso ou cansaço, adapta sem transformar isso em culpa.</p><div id="routineTasks"></div></div></section>
