@@ -67,7 +67,17 @@ footer{color:#777e8d;font-size:11px;margin-top:24px}
 
 <section class="page" id="challenges"><div class="card"><h2>20 experiências para 2027</h2><p class="muted">Marca cada desafio quando concluir. As datas podem mudar conforme a vida acontece.</p><div id="challengeList"></div><div class="progress"><i id="challengeProgress"></i></div><small id="challengeCount" class="muted"></small></div></section>
 
-<section class="page" id="goals"><div class="grid"><div class="card span-6"><h2>Evolução física</h2><p class="muted">Peso varia naturalmente. Pesa de manhã, após ir ao banheiro e antes de comer, em condições semelhantes.</p><div class="row"><input id="bodyWeight" type="number" step=".1" placeholder="Peso em kg"><button class="btn" onclick="addWeight()">Registrar</button></div><div id="weightHistory" class="muted" style="margin-top:12px">Sem registros.</div></div><div class="card span-6"><h2>Metas do projeto</h2><div class="task"><input type="checkbox"><span>Construir físico atlético, forte e definido</span></div><div class="task"><input type="checkbox"><span>Manter quatro treinos semanais quando possível</span></div><div class="task"><input type="checkbox"><span>Regularizar refeições</span></div><div class="task"><input type="checkbox"><span>Avançar na formação e nos idiomas</span></div><div class="task"><input type="checkbox"><span>Concluir os 20 desafios</span></div></div><div class="card span-12"><h2>Revisão mensal</h2><textarea id="monthlyReview" placeholder="O que melhorou? O que ficou difícil? O que vou ajustar no próximo mês?"></textarea><button class="btn" style="margin-top:8px" onclick="saveText('monthlyReview','reviewSaved')">Salvar revisão</button><small id="reviewSaved" class="muted"></small></div></div></section>
+<section class="page" id="goals"><div class="grid">
+<div class="card span-12"><h2>Metas de 2027 — mapa do ano</h2><p class="muted">Metas concretas para acompanhar ao longo do ano. Marca quando concluir marcos; metas contínuas podem ser revisadas mensalmente. O plano pode ser ajustado com a faculdade, saúde e viagens.</p></div>
+<div class="card span-6"><h2>Idiomas</h2><div id="languageGoals"></div><p class="muted">Meta de processo: estudar 20–30 minutos, 4 dias por semana. Prioridade: inglês; manter italiano e espanhol em ritmo sustentável. Fazer teste de nível e registrar evolução a cada trimestre.</p></div>
+<div class="card span-6"><h2>Universidade e carreira</h2><div id="academicGoals"></div></div>
+<div class="card span-6"><h2>Físico e saúde</h2><div id="healthGoals"></div><p class="muted">Foco em consistência, alimentação regular, sono e progressão segura. Metas de carga ou esporte só depois de confirmar o que está liberado para coluna e joelhos.</p></div>
+<div class="card span-6"><h2>Eletrônica e criação</h2><div id="makerGoals"></div></div>
+<div class="card span-6"><h2>Vida pessoal e experiências</h2><div id="personalGoals"></div></div>
+<div class="card span-6"><h2>Propósito e contribuição</h2><div id="purposeGoals"></div></div>
+<div class="card span-6"><h2>Evolução física — peso</h2><p class="muted">Pesa de manhã, após ir ao banheiro e antes de comer, em condições semelhantes. A meta de 72 kg é apenas referência provisória, não obrigação.</p><div class="row"><input id="bodyWeight" type="number" step=".1" placeholder="Peso em kg"><button class="btn" onclick="addWeight()">Registrar</button></div><div id="weightHistory" class="muted" style="margin-top:12px">Sem registros.</div></div>
+<div class="card span-6"><h2>Revisão mensal</h2><textarea id="monthlyReview" placeholder="O que avancei? O que aprendi? O que vou ajustar?"></textarea><button class="btn" style="margin-top:8px" onclick="saveText('monthlyReview','reviewSaved')">Salvar revisão</button><small id="reviewSaved" class="muted"></small></div>
+</div></section>
 
 <section class="page" id="journal"><div class="grid"><div class="card span-12"><h2>Diário pessoal</h2><p class="muted">Não precisa escrever muito. Registra o que aconteceu e o que quer levar para amanhã.</p><label class="muted">Como foi meu dia?</label><textarea id="journalDay" placeholder="Hoje eu..."></textarea><label class="muted">Uma vitória de hoje</label><input id="journalWin" type="text" placeholder="Mesmo que pequena..."><label class="muted">Prioridade de amanhã</label><input id="journalNext" type="text" placeholder="Amanhã quero..."><button class="btn" style="margin-top:10px" onclick="saveJournal()">Salvar registro</button><div id="journalHistory" class="muted" style="margin-top:14px"></div></div></div></section>
 <footer>PROJETO DAVI 27 · Dados salvos localmente neste navegador. Exporta um backup regularmente. O painel não envia notificações por si só.</footer>
@@ -83,7 +93,28 @@ const daily=['Acordar e beber água','Fazer café da manhã','Fazer almoço comp
 const routine=[['07:30–08:00','Acordar, higiene e água'],['08:00','Café da manhã'],['09:00','Estudo / projeto pessoal'],['10:30','Pausa e lanche'],['12:30','Almoço'],['14:00','Academia nos dias programados'],['15:30','Lanche e hidratação'],['16:00','Projetos, idiomas, leitura ou lazer'],['19:30','Jantar'],['21:00','Organizar amanhã e desacelerar'],['22:30–23:00','Sono']];
 const meals=['Café da manhã','Almoço','Lanche da tarde','Jantar'];
 const study=['Programação / algoritmos','Inglês ou italiano','Eletrônica / projeto prático','Leitura ou revisão acadêmica'];
-const challenges=[['Janeiro','Escrever a visão de vida'],['Janeiro','Começar um desafio de 30 dias'],['Fevereiro','Ir ao cinema sozinho'],['Fevereiro','Fazer uma caminhada reflexiva'],['Março','Conversar com três desconhecidos'],['Março','Passar um dia sem reclamar'],['Abril','Jantar sozinho'],['Abril','Conhecer uma cidade nova'],['Maio','Ir a um evento sozinho'],['Maio','Decorar um poema ou texto'],['Junho','Passar um dia sem celular'],['Junho','Fazer um encontro criativo'],['Julho','Treinar para um desafio físico adaptado'],['Agosto','Ter um dia especial com pessoas queridas'],['Agosto','Fazer uma generosidade anônima'],['Setembro','Escrever uma carta especial'],['Setembro','Cozinhar para alguém'],['Outubro','Desapegar de 100 itens'],['Novembro','Correr e treinar na mesma semana, se seguro'],['Dezembro','Construir algo que ajude outras pessoas']];
+const challenges=[
+['Janeiro','Escrever tua visão de vida: como quer estar no fim de 2027, o que importa e o que não aceita mais adiar.'],
+['Janeiro','Fazer um desafio de 30 dias: escolher um hábito (estudo, leitura, treino ou alimentação) e marcar cada dia concluído.'],
+['Fevereiro','Ir ao cinema sozinho: escolher o filme, comprar o ingresso e aproveitar a experiência por conta própria.'],
+['Fevereiro','Fazer uma caminhada reflexiva: 30–60 minutos sem ficar rolando o celular; depois anotar três ideias.'],
+['Março','Conversar com três pessoas desconhecidas em contextos seguros: iniciar uma conversa curta e respeitosa.'],
+['Março','Passar um dia sem reclamar: perceber reclamações automáticas e transformar em ação ou aceitação.'],
+['Abril','Jantar sozinho fora: escolher um lugar, sentar e curtir a própria companhia sem depender de alguém.'],
+['Abril','Conhecer uma cidade nova: planejar um passeio, visitar ao menos dois lugares e registrar a experiência.'],
+['Maio','Ir a um evento sozinho: show, feira, palestra, exposição ou atividade cultural.'],
+['Maio','Decorar um poema ou texto: escolher algo significativo e recitar sem consultar.'],
+['Junho','Passar um dia sem redes sociais/celular recreativo: manter apenas o necessário para segurança e contatos importantes.'],
+['Junho','Fazer um encontro criativo: fotografia, desenho, música, exposição ou passeio com uma proposta diferente.'],
+['Julho','Preparar-se para um desafio físico adaptado: cumprir um objetivo de condicionamento aprovado para tua coluna e joelhos.'],
+['Agosto','Organizar um dia especial com pessoas queridas: planejar e estar presente de verdade.'],
+['Agosto','Fazer uma generosidade anônima: ajudar alguém sem buscar reconhecimento.'],
+['Setembro','Escrever uma carta especial: agradecer, reconhecer ou dizer algo importante a alguém.'],
+['Setembro','Cozinhar uma refeição para alguém: escolher receita, preparar e compartilhar.'],
+['Outubro','Desapegar de 100 itens: separar, doar ou reciclar com responsabilidade ao longo do mês.'],
+['Novembro','Fazer uma semana com corrida/caminhada e treino de força apenas se liberado e sem impacto inadequado; adaptar para caminhada/bike se necessário.'],
+['Dezembro','Construir algo que ajude outras pessoas: protótipo, ferramenta digital ou projeto comunitário e apresentar o resultado.']
+];
 function checks(container,items,key){let state=db[key]||{};$(container).innerHTML=items.map((t,i)=>`<label class="task ${state[i]?'done':''}"><input type="checkbox" ${state[i]?'checked':''} onchange="toggle('${key}',${i},this.checked)"><span>${t}</span></label>`).join('')}
 function toggle(k,i,v){db[k]=db[k]||{};db[k][i]=v;save();render()}
 function render(){let date=todayKey();checks('dailyTasks',daily,'daily-'+date);checks('routineTasks',routine.map(x=>`<b>${x[0]}</b> — ${x[1]}`),'routine-'+date);checks('mealTasks',meals,'meals-'+date);checks('studyTasks',study,'study-'+date);
@@ -94,7 +125,7 @@ $('workoutHistory').innerHTML=(db.workouts||[]).slice().reverse().map(x=>`<div c
 $('weightHistory').innerHTML=(db.weights||[]).slice(-8).reverse().map(x=>`<div class="task"><span>${x.date}: <b>${x.weight} kg</b></span></div>`).join('')||'Sem registros.';
 $('quickList').innerHTML=(db.quick||[]).map((x,i)=>`<div class="task"><span>${x}</span><button class="btn small secondary" onclick="db.quick.splice(${i},1);save();render()">×</button></div>`).join('');
 $('journalHistory').innerHTML=(db.journals||[]).slice(-3).reverse().map(x=>`<div class="task"><span><b>${x.date}</b><br>${x.day}<br><small class="muted">Vitória: ${x.win||'—'} · Amanhã: ${x.next||'—'}</small></span></div>`).join('');
-renderTrainingPlan();renderFoodPlan();
+renderTrainingPlan();renderFoodPlan();renderGoalGroups();
 }
 function addQuick(){let v=$('quickInput').value.trim();if(!v)return;db.quick=db.quick||[];db.quick.push(v);$('quickInput').value='';save();render()}
 function waterAdd(){let d=todayKey();db.water=db.water||{};db.water[d]=(db.water[d]||0)+1;save();render()}
@@ -131,6 +162,15 @@ const weeklyMeals = [
 ['Sábado','3 ovos + pão + fruta','Leite ou iogurte + banana','Carne bovina + batata + fruta','Sanduíche de queijo e ovo','Frango desfiado + polenta'],
 ['Domingo','Ovos mexidos + pão + leite','Fruta + iogurte + aveia','Almoço livre equilibrado: carne/frango + massa, batata ou polenta','Vitamina de leite, banana e aveia','Omelete com queijo + pão ou purê']
 ];
+const goalGroups={
+languageGoals:['Inglês: completar nivelamento e manter estudo 4x por semana','Italiano: praticar conversação e vocabulário semanalmente','Espanhol: construir base e manter prática semanal','Fazer uma avaliação de progresso dos idiomas a cada trimestre'],
+academicGoals:['Manter frequência e acompanhar todas as disciplinas da Engenharia da Computação','Criar rotina semanal de revisão e exercícios de programação','Concluir pelo menos um projeto de software apresentável','Montar portfólio com projetos e documentação'],
+healthGoals:['Manter rotina de musculação 4x/semana quando possível e liberado','Fazer refeições regulares na maioria dos dias','Acompanhar peso médio e medidas sem obsessão','Priorizar sono, hidratação e recuperação'],
+makerGoals:['Aprender fundamentos de eletrônica e leitura de circuitos','Montar e documentar um projeto com ESP32/Arduino','Aprender fluxo básico de PCB: esquemático, layout e fabricação','Evoluir um protótipo útil, como PHYTOsense ou outro projeto'],
+personalGoals:['Concluir os 20 desafios anuais','Fazer ao menos uma experiência nova por mês','Ler 6 livros ou concluir 6 leituras longas','Praticar autonomia, confiança e comunicação'],
+purposeGoals:['Escolher um problema real da comunidade para resolver','Construir uma solução/protótipo funcional','Testar com pelo menos uma pessoa ou grupo interessado','Documentar e compartilhar o resultado']
+};
+function renderGoalGroups(){Object.entries(goalGroups).forEach(([id,items])=>{const el=$(id);if(!el)return;const state=db['goals-'+id]||{};el.innerHTML=items.map((t,i)=>'<label class="task '+(state[i]?'done':'')+'"><input type="checkbox" '+(state[i]?'checked':'')+' onchange="toggle(\'goals-'+id+'\','+i+',this.checked)"><span>'+t+'</span></label>').join('')})}
 function mealIndex(){return (new Date().getDay()+6)%7}
 function renderFoodPlan(){
 const el=$('weeklyMealPlan'); if(!el)return;
