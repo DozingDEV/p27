@@ -43,7 +43,8 @@ footer{color:#777e8d;font-size:11px;margin-top:24px}
 <div class="card span-5"><h2>Novo alarme</h2><label class="muted">Horário</label><input id="newAlarmTime" type="time" value="10:30"><label class="muted">Mensagem falada</label><input id="newAlarmLabel" type="text" placeholder="Ex.: Horário de beber água"><button class="btn" style="margin-top:10px" onclick="addAlarm()">+ Criar alarme</button><p class="muted" style="font-size:12px">Exemplo: “Davi, horário de beber água!”.</p></div>
 <div class="card span-12"><h2>Importante sobre o iPhone</h2><p class="muted">O alarme sonoro e a fala funcionam enquanto o painel está aberto e o navegador permite que ele execute. Se fechar o Safari, bloquear o iPhone ou o sistema suspender a página, o site não consegue garantir que o alarme toque. Para tocar com o site fechado, será necessário configurar notificações agendadas por outro mecanismo; o GitHub Pages sozinho não mantém alarmes em segundo plano.</p></div>
 </div></section>
-\n<div class="card span-12"><div class="row"><h2>Hoje — missão do dia</h2><span class="tag" id="todayStatus">EM ANDAMENTO</span></div><p class="muted" id="dayMessage">Dia de viagem: manter o básico, sem cobrança de treino.</p><div id="dailyTasks"></div><div class="progress"><i id="dailyProgress"></i></div><small class="muted" id="dailyCount"></small></div>
+
+<div class="card span-12"><div class="row"><h2>Hoje — missão do dia</h2><span class="tag" id="todayStatus">EM ANDAMENTO</span></div><p class="muted" id="dayMessage">Dia de viagem: manter o básico, sem cobrança de treino.</p><div id="dailyTasks"></div><div class="progress"><i id="dailyProgress"></i></div><small class="muted" id="dailyCount"></small></div>
 <div class="card span-8"><h2>Painel de progresso</h2><div class="statrow"><div class="stat"><strong id="habitStat">0%</strong><small>Hábitos de hoje</small></div><div class="stat"><strong>4x</strong><small>Treinos planejados/semana</small></div><div class="stat"><strong>20</strong><small>Desafios no ano</small></div><div class="stat"><strong>72 kg</strong><small>Referência inicial de meta*</small></div></div><p class="muted" style="font-size:11px">*Meta provisória; vamos ajustar após padronizar pesagens e acompanhar a evolução.</p></div>
 <div class="card span-4"><h2>Foco desta fase</h2><div class="task"><span>01</span><span>Organizar alimentação diária</span></div><div class="task"><span>02</span><span>Retomar consistência na academia</span></div><div class="task"><span>03</span><span>Diminuir Coca-Cola gradualmente</span></div><div class="task"><span>04</span><span>Construir rotina de estudo e criação</span></div></div>
 <div class="card span-6"><h2>Próximos compromissos</h2><div class="day"><b>SEG</b><span>Peito, ombros e tríceps</span></div><div class="day"><b>TER</b><span>Costas e bíceps</span></div><div class="day"><b>QUA</b><span>Recuperação</span></div><div class="day"><b>QUI</b><span>Pernas e abdômen</span></div><div class="day"><b>SEX</b><span>Superiores — ênfase complementar</span></div></div>
@@ -89,6 +90,15 @@ footer{color:#777e8d;font-size:11px;margin-top:24px}
 <section class="page" id="journal"><div class="grid"><div class="card span-12"><h2>Diário pessoal</h2><p class="muted">Não precisa escrever muito. Registra o que aconteceu e o que quer levar para amanhã.</p><label class="muted">Como foi meu dia?</label><textarea id="journalDay" placeholder="Hoje eu..."></textarea><label class="muted">Uma vitória de hoje</label><input id="journalWin" type="text" placeholder="Mesmo que pequena..."><label class="muted">Prioridade de amanhã</label><input id="journalNext" type="text" placeholder="Amanhã quero..."><button class="btn" style="margin-top:10px" onclick="saveJournal()">Salvar registro</button><div id="journalHistory" class="muted" style="margin-top:14px"></div></div></div></section>
 <footer>PROJETO DAVI 27 · Dados salvos localmente neste navegador. Exporta um backup regularmente. O painel não envia notificações por si só.</footer>
 </main></div>
+
+<div id="alarmOverlay" style="display:none;position:fixed;inset:0;background:#08060ddd;z-index:20;align-items:center;justify-content:center;padding:20px">
+ <div class="card" style="width:min(440px,100%);border-color:#a77add;box-shadow:0 20px 80px #0009;text-align:center">
+  <div style="font-size:42px">🔔</div><div class="eyebrow">LEMBRETE DO PROJETO DAVI 27</div>
+  <h2 id="ringTitle" style="font-size:24px;margin:12px 0">Está na hora!</h2><p class="muted" id="ringTime"></p>
+  <div class="row" style="margin-top:20px"><button class="btn secondary" style="flex:1" onclick="snoozeAlarm()">Adiar 5 min</button><button class="btn" style="flex:1" onclick="dismissAlarm()">Concluído</button></div>
+ </div>
+</div>
+
 <div class="mobilebar" id="mobileNav"><button class="active" data-page="home">⌂<br>Hoje</button><button data-page="routine">☷<br>Rotina</button><button data-page="training">↗<br>Treino</button><button data-page="food">◉<br>Comida</button><button data-page="alarms">🔔<br>Alarmes</button><button data-page="challenges">✦<br>Desafios</button><button data-page="goals">◎<br>Metas</button></div>
 <script>
 const $=id=>document.getElementById(id), KEY='davi27-v1';
@@ -226,5 +236,7 @@ function checkAlarms(){
 }
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checkAlarms();});
 setInterval(checkAlarms,1000);
-\nrenderAlarms();\nrender();renderTrainingPlan();renderFoodPlan();
+
+renderAlarms();
+render();renderTrainingPlan();renderFoodPlan();
 </script></body></html>
